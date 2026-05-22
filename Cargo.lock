@@ -22,7 +22,7 @@ checksum = "de944a0e7086e29b07b9e8d3d722d7d44492aa574d06a09a7599a8c5341d534e"
 
 [[package]]
 name = "fractal_algebra"
-version = "0.3.5"
+version = "0.3.6"
 dependencies = [
  "factorial_engine",
  "num-complex",
