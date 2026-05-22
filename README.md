@@ -1,7 +1,4 @@
-<p align="center">
-  <img src="docs/assets/logo.png" alt="Fractal Algebra logo" width="400" />
-</p>    
-</div>
+![Fractal Algebra logo](docs/assets/logo.png)
 
 [![Crates.io](https://img.shields.io/crates/v/fractal_algebra.svg?style=flat-square)](https://crates.io/crates/fractal_algebra)
 [![Docs.rs](https://img.shields.io/docsrs/fractal_algebra?style=flat-square)](https://docs.rs/fractal_algebra)
@@ -13,12 +10,14 @@
 The overarching goal of this project is to develop tools and theories based on a "fractal" understanding of mathematical and physical systems. We explore the idea that complexity arises from simple, iterative rules, and that the relationships between objects are as important as the objects themselves.
 
 The project investigates concepts such as:
+
 - The geometric patterns hidden in the prime factorizations of integers.
 - The potential for a unified "fractal algebra" to describe phenomena across different scales.
 - The nature of time and observation in a universe with fractal structure.
 
 ## Status
-The project is essentially complete in it's present state, what remains todo is create a suite of examples to highlight it's utility, these are in the works and should be available around December 2025.
+
+The project is essentially complete in it's present state, what remains todo is create a suite of examples to highlight it's utility, these are in the works and should be available around December 2026.
 
  ## FractalGraph
 
@@ -31,7 +30,7 @@ The project is essentially complete in it's present state, what remains todo is 
 
 This is a trait-based algebraic extension for composing, transforming, and evaluating mathematical objects based on resonance. It encodes semantic meaning directly into traits, operations, and laws—bridging mathematical abstraction with computational clarity.
 
-#### This includes:
+### This includes
 
 - Resonance trait for scoring, comparing, and classifying fractal objects
 - ResonanceLaw enum for semantic behavior (e.g. Harmony, Echo, Dissonance)
