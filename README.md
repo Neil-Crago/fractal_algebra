@@ -7,109 +7,159 @@
 
 # Fractal Algebra
 
-The overarching goal of this project is to develop tools and theories based on a "fractal" understanding of mathematical and physical systems. We explore the idea that complexity arises from simple, iterative rules, and that the relationships between objects are as important as the objects themselves.
+Fractal Algebra is a Rust research crate for exploring generative, graph-based, and resonance-aware structures. The project blends geometric object construction, symbolic scoring, and evolutionary mutation into a single experimental framework.
 
-The project investigates concepts such as:
+The project exists to investigate a simple question: how do you represent, evolve, and compare structured patterns when the relationships between parts matter as much as the parts themselves?
 
-- The geometric patterns hidden in the prime factorizations of integers.
-- The potential for a unified "fractal algebra" to describe phenomena across different scales.
-- The nature of time and observation in a universe with fractal structure.
+The core ideas are simple:
 
-## Status
+- model complex patterns as structured collections of geometric edges,
+- compare and score those patterns using lightweight signal or resonance heuristics,
+- evolve them through mutation and critic-driven selection,
+- and treat relationships between objects as part of the system itself.
 
-The project is essentially complete in it's present state, what remains todo is create a suite of examples to highlight it's utility, these are in the works and should be available around December 2026.
+This is not a polished numerical library in the strict scientific sense; it is best understood as a programmable research sandbox for fractal and graph-inspired experimentation.
 
- ## FractalGraph
+## Current status
 
-- A custom data structure designed as a hybrid of a graph, a trie, and a spatial index.
-- It moves beyond simple visualization to create a rich, explorable network of relationships between numbers based on their prime factorizations.
-- Nodes in the graph represent `n!`, and relationships (edges) are formed dynamically based on mathematical similarity and shared number-theoretic traits.
-- Traversal of the graph mimics fractal expansion: recursive, self-similar, and semantically rich.
+The crate is active as a research prototype and now includes a small example suite demonstrating the main APIs.
 
-## Resonance Algebra
+## Core concepts
 
-This is a trait-based algebraic extension for composing, transforming, and evaluating mathematical objects based on resonance. It encodes semantic meaning directly into traits, operations, and laws—bridging mathematical abstraction with computational clarity.
+### FractalField
 
-### This includes
+A geometric field structure built from a collection of graph edges. It supports basic algebraic operations such as addition, negation, and scalar multiplication.
 
-- Resonance trait for scoring, comparing, and classifying fractal objects
-- ResonanceLaw enum for semantic behavior (e.g. Harmony, Echo, Dissonance)
-- ResonantTransform trait for resonance-aware evolution
-- CompositeTransform for chaining transformations
-- FractalCollection and ResonantFractalCollection for algebraic composition
-- ResonanceFilter for semantic selection and pruning
-- ResonanceRuleEngine for enforcing algebraic laws
+### FractalGraph
 
-### 🧪 Example Usage (for Resonance)
+A directed graph for storing semantic relationships between nodes. It is designed for lightweight network-style experimentation, with edge types and complex-valued weights.
+
+### Resonance model
+
+The resonance layer provides a way to score, compare, and classify patterns based on coherence-like heuristics. This is the more symbolic and exploratory part of the project, rather than a strict scientific model.
+
+### Evolutionary loop
+
+The project includes a generator/critic loop for evolving candidate fields through mutation and weighted evaluation.
+
+## Getting started
+
+The fastest way to understand the crate is to work from the core types outward:
+
+1. build a `FractalField`,
+2. connect nodes in a `FractalGraph`,
+3. score candidates with a critic suite,
+4. then explore resonance and transformation behavior.
+
+## Quick example
 
 ```rust
-let a = FractalEdge::new(...); // Harmony, score 0.8
-let b = FractalEdge::new(...); // Harmony, score 0.9
+use fractal_algebra::FractalField;
+use num_complex::Complex;
 
-let union = a.add(&b); // Allowed by ResonanceRuleEngine
+let base = FractalField::one();
+let scaled = base.clone() * Complex::new(2.0, 0.5);
+let combined = base + scaled;
 
-let filter = LawFilter {
-    allowed: vec![ResonanceLaw::Harmony],
-};
-
-let filtered = resonant_collection.filter(&filter);
+println!("edge count: {}", combined.edges.len());
+println!("signature: {:?}", combined.signature());
 ```
 
-## A Fractal Quantum Space
+## Examples
 
-A Semantic Manifold of Infinite Resonance
+This project includes runnable examples in the repository:
 
-FractalQuantumSpace is not a simulation of quantum mechanics. It is a semantic engine that encodes the fractal nature of reality—where each quantum event is a recursive transformation, and each dimension is a resonance axis.
+```bash
+cargo run --example 01_basic_field
+cargo run --example 02_graph
+cargo run --example 03_evolutionary
+cargo run --example 04_resonance
+```
 
-### Why Infinite Dimensions?
+These examples cover:
 
-In classical physics, dimensions are fixed. In quantum mechanics, they’re functional. But in a fractal ontology, dimensions are emergent—each transformation reveals new structure. There is no upper bound.
+- constructing and scaling a basic field,
+- creating a simple directed graph,
+- running a generator/critic evolutionary loop,
+- scoring and comparing resonance between fractal edges.
 
-### Core Concepts
+## Design philosophy
 
-- SemanticUnit: The atomic unit of meaning—could be a wavefunction, a law fragment, or a resonance node.
-- ResonanceDepth: How deep the space has unfolded through recursive transformation.
-- Projection: Observation is modeled as projection onto a finite slice of the infinite manifold.
-- Transformation: Applying a rule deepens the structure, revealing new semantic layers.
-- Filtering: Selects meaningful subsets based on resonance criteria.
-- FractalSignature: A symbolic fingerprint of the current state—useful for comparison, visualization, or law enforcement.
+The project is intentionally exploratory. It sits between formulaic algebra, procedural generation, and symbolic systems design. The abstractions are meant to be expressive and extensible rather than maximally minimal.
 
-### Use Cases
+This produces a strong creative/research flavor, especially for:
 
-- Modeling recursive quantum systems
-- Encoding semantic laws as transformations
-- Visualizing resonance depth and structure
-- Building epistemic engines that evolve meaningfully
+- graph-based idea exploration,
+- fractal-inspired generation,
+- signal-like and resonance-like scoring,
+- experimentation with structured symbolic systems.
+
+## Quick API map
+
+If you want the fastest way to learn this crate, start here:
+
+- `FractalField` — the core geometric/algebraic object
+- `FractalGraph` — graph structure for semantic relationships
+- `FractalEdge` — signal-like abstract edge with amplitude, location, and phase
+- `GeneratorCriticLoop` — evolutionary search loop
+- `CriticSuite` — weighted scoring and candidate selection
+- `ResonanceLaw` — classification of resonance behavior
+- `PhaseShift` — a simple resonance transform example
+
+A good learning order is: `FractalField` → `FractalGraph` → `GeneratorCriticLoop` → `FractalEdge` + `ResonanceLaw`.
 
 ---
 
-## Related Projects within the workspace
+## Best mental model
 
-### 1. `factorial_engine`
+The project is essentially:
 
-A high-performance, zero-error crate for computing the prime factorization of factorials (`n!`). It uses **Legendre's Formula** to calculate results directly and efficiently, serving as a robust computational backend for number-theoretic analysis.
+- geometry + graph structure
+- combined with mutation and scoring
+- and filtered through resonance-style semantics
 
-### 2. `tma_engine`
+So the “entry question” is not “what is the theorem?” but rather:
 
-A lightweight crate providing the algebraic tools for 2D affine transformations (`TMA`). This engine is the geometric heart of the project, used for generating fractals via Iterated Function Systems (IFS) and the Chaos Game algorithm.
+> “How do I build a pattern, score it, and evolve it?”
+
+That is the actual design center of the crate.
+
+## Roadmap
+
+This project is best thought of as a research platform with a few clear directions:
+
+- expand the example set around field generation, graph composition, and resonance scoring,
+- tighten the public API around the most stable core abstractions,
+- separate exploratory semantics from more reusable computational primitives,
+- and keep the crate flexible enough for experimental iteration.
+
+The near-term goal is not to become a massive, fully general framework, but to make the core concepts more legible and useful.
+
+## Related workspace projects
+
+### 1. factorial_engine
+
+A utility crate for efficient factorial-based number theory work, including prime-factor reasoning and related computations.
+
+### 2. tma_engine
+
+A geometry-oriented crate for affine/transformation work, useful for more classical fractal generation and iterative geometry systems.
+
+## Related crates
+
+This crate is part of a broader collection of crates by the same author:
+
+- MOMA
+- MOMA_simulation_engine
+- tma_engine
+- factorial_engine
+- fa_slow_ai
+- Coheron
 
 ## License
 
-MIT or Apache License © Neil Crago  
-This project is open-source and designed for philosophical and mathematical exploration.
+MIT or Apache License © Neil Crago
 
 ---
 
-## A Final Note
-
-> “This is not just a framework. It is a way of thinking.”
-
-## Related Crates
-This crate is part of a collection of crates by the same author:
-These include:-
-  * MOMA
-  * MOMA_simulation_engine
-  * tma_engine
-  * factorial_engine
-  * fa_slow_ai
-  * Coheron
+> This crate is best viewed as a living research project: expressive, exploratory, and intentionally open-ended.
