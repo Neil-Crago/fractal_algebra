@@ -156,11 +156,14 @@ impl<T: Debug + PartialEq> FractalGraph<T> {
     /// Removes a node and all edges connected to it (both incoming and outgoing).
     pub fn remove_node(&mut self, node_id: NodeId) -> Result<Node<T>, GraphError> {
         // First, remove the node from the nodes map. This also removes its outgoing edges list.
-        let removed_node = self.nodes.remove(&node_id).ok_or(GraphError::NodeNotFound(node_id))?;
+        let removed_node = self
+            .nodes
+            .remove(&node_id)
+            .ok_or(GraphError::NodeNotFound(node_id))?;
         self.edges.remove(&node_id);
 
         // Then, iterate through all other nodes and remove any incoming edges pointing to the deleted node.
-        for (_id, outgoing_edges) in self.edges.iter_mut() {
+        for outgoing_edges in self.edges.values_mut() {
             outgoing_edges.retain(|edge| edge.destination != node_id);
         }
 

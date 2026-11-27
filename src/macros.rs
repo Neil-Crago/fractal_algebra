@@ -13,12 +13,9 @@
 /// ```
 /// # use fractal_algebra::{FractalField, test_vector_space_axioms};
 /// # use num_complex::Complex;
-/// #[test]
-/// fn test_my_field() {
-///     let my_field = FractalField::one();
-///     let my_scalar = Complex::new(2.0, 3.0);
-///     test_vector_space_axioms!(my_field, my_scalar);
-/// }
+/// let my_field = FractalField::one();
+/// let my_scalar = Complex::new(2.0, 3.0);
+/// test_vector_space_axioms!(my_field, my_scalar);
 /// ```
 #[macro_export]
 macro_rules! test_vector_space_axioms {

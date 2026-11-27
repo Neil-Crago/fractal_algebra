@@ -12,9 +12,17 @@ use num_complex::Complex;
 use rand::Rng;
 
 /// A collection of `GraphEdge`s that represents a coherent state or pattern.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug)]
 pub struct FractalField {
     pub edges: Vec<GraphEdge>,
+}
+
+impl PartialEq for FractalField {
+    fn eq(&self, other: &Self) -> bool {
+        let left = Self::from_edges(self.edges.clone());
+        let right = Self::from_edges(other.edges.clone());
+        left.edges == right.edges
+    }
 }
 
 impl FractalField {
@@ -27,8 +35,16 @@ impl FractalField {
     pub fn one() -> Self {
         FractalField {
             edges: vec![GraphEdge {
-                origin: Vec3 { x: 0.0, y: 0.0, z: 0.0 },
-                direction: Vec3 { x: 1.0, y: 0.0, z: 0.0 },
+                origin: Vec3 {
+                    x: 0.0,
+                    y: 0.0,
+                    z: 0.0,
+                },
+                direction: Vec3 {
+                    x: 1.0,
+                    y: 0.0,
+                    z: 0.0,
+                },
                 length: 1.0,
                 depth: 0,
                 data: Complex::new(1.0, 0.0),
@@ -69,7 +85,7 @@ impl FractalField {
                 average_phase: 0.0,
                 entropy: 0.0,
                 edge_count: 0,
-                depth_range: (u32::MAX, 0),
+                depth_range: (0, 0),
             };
         }
 
@@ -115,7 +131,7 @@ impl std::ops::Neg for FractalField {
             .into_iter()
             .map(|e| GraphEdge { data: -e.data, ..e }) // `..e` is struct update syntax
             .collect();
-        FractalField { edges }
+        FractalField::from_edges(edges)
     }
 }
 
@@ -127,33 +143,76 @@ impl std::ops::Mul<Complex<f32>> for FractalField {
         let edges = self
             .edges
             .into_iter()
-            .map(|e| GraphEdge { data: e.data * scalar, ..e })
+            .map(|e| GraphEdge {
+                data: e.data * scalar,
+                ..e
+            })
             .collect();
-        FractalField { edges }
+        FractalField::from_edges(edges)
     }
 }
 
 /// Implements the addition operator (`+`).
-/// This performs pointwise addition of the complex data of two fields.
-/// It assumes that both fields have the same number and ordering of edges.
+/// Edges with matching geometry form the same basis element; their complex
+/// data is added. Distinct geometric edges are retained in a canonical order.
 impl std::ops::Add for FractalField {
     type Output = Self;
 
     fn add(self, rhs: Self) -> Self::Output {
-        let edges = self
-            .edges
-            .iter()
-            .zip(rhs.edges.iter())
-            .map(|(a, b)| GraphEdge {
-                // Geometric properties are taken from `a`; only data is combined.
-                origin: a.origin,
-                direction: a.direction,
-                length: a.length,
-                depth: a.depth,
-                data: a.data + b.data,
-            })
-            .collect();
-
-        FractalField { edges }
+        let mut edges = self.edges;
+        edges.extend(rhs.edges);
+        FractalField::from_edges(edges)
     }
+}
+
+impl std::ops::Sub for FractalField {
+    type Output = Self;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        self + -rhs
+    }
+}
+
+impl FractalField {
+    fn from_edges(mut edges: Vec<GraphEdge>) -> Self {
+        edges.sort_by(compare_geometry);
+        let mut merged: Vec<GraphEdge> = Vec::with_capacity(edges.len());
+        for edge in edges {
+            if let Some(last) = merged.last_mut()
+                && same_geometry(last, &edge)
+            {
+                last.data += edge.data;
+                continue;
+            }
+            merged.push(edge);
+        }
+        merged.retain(|edge| edge.data.re != 0.0 || edge.data.im != 0.0);
+        Self { edges: merged }
+    }
+}
+
+impl crate::traits::VectorSpace for FractalField {
+    fn zero() -> Self {
+        Self::zero()
+    }
+}
+
+fn same_geometry(left: &GraphEdge, right: &GraphEdge) -> bool {
+    left.origin == right.origin
+        && left.direction == right.direction
+        && left.length == right.length
+        && left.depth == right.depth
+}
+
+fn compare_geometry(left: &GraphEdge, right: &GraphEdge) -> std::cmp::Ordering {
+    left.origin
+        .x
+        .total_cmp(&right.origin.x)
+        .then_with(|| left.origin.y.total_cmp(&right.origin.y))
+        .then_with(|| left.origin.z.total_cmp(&right.origin.z))
+        .then_with(|| left.direction.x.total_cmp(&right.direction.x))
+        .then_with(|| left.direction.y.total_cmp(&right.direction.y))
+        .then_with(|| left.direction.z.total_cmp(&right.direction.z))
+        .then_with(|| left.length.total_cmp(&right.length))
+        .then_with(|| left.depth.cmp(&right.depth))
 }

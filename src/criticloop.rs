@@ -29,7 +29,7 @@ impl<G: Generator> GeneratorCriticLoop<G> {
     ///
     /// # Example
     ///
-    /// ```
+    /// ```text
     /// // Assuming Generator, CriticSuite, etc. are defined and in scope.
     /// /*
     /// let generator = RandomFieldGenerator { count: 10 };
@@ -63,7 +63,10 @@ impl<G: Generator> GeneratorCriticLoop<G> {
                 // Check if this candidate is better than our overall best so far.
                 let is_improvement = match &best_field {
                     // If we have a current best, compare scores.
-                    Some(current_best) => self.critic_suite.score(best_candidate) > self.critic_suite.score(current_best),
+                    Some(current_best) => {
+                        self.critic_suite.score(best_candidate)
+                            > self.critic_suite.score(current_best)
+                    }
                     // If we don't have a best yet, any candidate is an improvement.
                     None => true,
                 };

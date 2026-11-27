@@ -59,10 +59,13 @@
 //! ```
 
 // --- Module Declarations ---
+pub mod ai;
 pub mod atom;
+pub mod bayes;
 pub mod constants;
 pub mod criticloop;
 pub mod critics;
+pub mod dec;
 pub mod evolutionary;
 pub mod field;
 pub mod filters;
@@ -77,16 +80,15 @@ pub mod rfg;
 pub mod signature;
 pub mod stochastic;
 pub mod testkit;
-pub mod tests;
+#[cfg(test)]
+mod tests;
 pub mod time;
+pub mod topology;
 pub mod traits;
 pub mod vec3;
-pub mod ai;
-pub mod bayes;
 
 #[macro_use]
 mod macros;
-
 
 // --- Public API Exports ---
 
@@ -99,7 +101,7 @@ pub use signature::FractalSignature;
 pub use vec3::Vec3;
 
 // Graph-related types
-pub use graph::{FractalGraph, FractalGraphEdge, EdgeType, GraphError, NodeId};
+pub use graph::{EdgeType, FractalGraph, FractalGraphEdge, GraphError, NodeId};
 
 // Evolutionary loop components
 pub use criticloop::GeneratorCriticLoop;
@@ -110,27 +112,34 @@ pub use mutation::MutationSuite;
 pub use rfg::RandomFieldGenerator;
 
 // AI and Quantum-Inspired components
-pub use ai::{EntangledSystem, EntropyPulse, FeedbackSignal, ParticleResonance, ProbabilisticSearch};
+pub use ai::{
+    EntangledSystem, EntropyPulse, FeedbackSignal, ParticleResonance, ProbabilisticSearch,
+};
+pub use atom::FractalAtom;
 pub use bayes::{FrequencyBeliefSpace, Gaussian};
-pub use atom::{FractalAtom};
 
 // Resonance and Transformation framework
-pub use resonance::{
-    Resonance, ResonanceFilter, ResonanceLaw, ResonantTransform,
-    TransformResonanceLaw,
-};
 pub use filters::{FilterTrace, LawFilter, PredicateFilter, ScoreFilter};
+pub use resonance::{
+    Resonance, ResonanceFilter, ResonanceLaw, ResonantTransform, TransformResonanceLaw,
+};
 
 // Core Traits
 pub use traits::{
-    CollectionMember, Critic, EntropyCritic, Fractal, FractalClone,
-    FractalCollection, Generator, HasSignature, IFS, Mandelbrot, MutationStrategy,
-    Operation, SymmetryCritic,
+    CollectionMember, Critic, EntropyCritic, Fractal, FractalClone, FractalCollection, Generator,
+    HasSignature, IFS, Mandelbrot, MutationStrategy, Operation, SymmetryCritic, VectorSpace,
 };
 
 // Spacetime simulation types
 pub use time::{Evolvable, FractalSpacetime, SpacetimeCoordinate};
 
 // Testing utilities and laws
+pub use dec::{
+    DecError, DiagonalHodge, EuclideanHodge, HodgeStar, codifferential, hodge_laplacian,
+    implicit_heat_step, inner_product, solve_poisson_dirichlet, stiffness_action,
+};
 pub use laws::{test_associativity, test_distributivity};
 pub use testkit::canonical_test_fractal;
+pub use topology::{
+    Chain, Cochain, Edge, EdgeId, Face, FaceId, SimplicialComplex, TopologyError, VertexId,
+};

@@ -24,6 +24,11 @@ This is not a polished numerical library in the strict scientific sense; it is b
 
 The crate is active as a research prototype and now includes a small example suite demonstrating the main APIs.
 
+Version 0.7 adds a separate, mathematically explicit topology and discrete
+exterior calculus layer. It includes oriented simplicial complexes, chains and
+cochains, boundary and exterior derivative operators, diagonal Hodge metrics,
+Hodge Laplacians, Dirichlet Poisson solves, and implicit heat diffusion.
+
 ## Core concepts
 
 ### FractalField
@@ -74,6 +79,7 @@ cargo run --example 01_basic_field
 cargo run --example 02_graph
 cargo run --example 03_evolutionary
 cargo run --example 04_resonance
+cargo run --example 05_dec
 ```
 
 These examples cover:
@@ -82,6 +88,8 @@ These examples cover:
 - creating a simple directed graph,
 - running a generator/critic evolutionary loop,
 - scoring and comparing resonance between fractal edges.
+- constructing an oriented mesh, checking topology, solving a harmonic
+  potential, and advancing a heat step.
 
 ## Design philosophy
 
@@ -105,6 +113,12 @@ If you want the fastest way to learn this crate, start here:
 - `CriticSuite` — weighted scoring and candidate selection
 - `ResonanceLaw` — classification of resonance behavior
 - `PhaseShift` — a simple resonance transform example
+- `SimplicialComplex` — oriented vertices, edges, and triangular faces
+- `Cochain` — values attached to cells of one degree
+- `EuclideanHodge` — Euclidean diagonal Hodge weights
+- `DiagonalHodge` — positive caller-defined Hodge weights
+- `solve_poisson_dirichlet` — scalar potential solves with fixed values
+- `implicit_heat_step` — backward-Euler heat diffusion
 
 A good learning order is: `FractalField` → `FractalGraph` → `GeneratorCriticLoop` → `FractalEdge` + `ResonanceLaw`.
 
@@ -124,16 +138,28 @@ So the “entry question” is not “what is the theorem?” but rather:
 
 That is the actual design center of the crate.
 
+For numerical geometry, the design is more specific:
+
+> “What oriented complex carries the data, what metric defines its Hodge star,
+> and which discrete differential operator should be applied?”
+
+See [Topology and discrete exterior calculus](docs/dec.md) for the numerical
+API, including the distinction between the semantic `FractalGraph` and a
+geometric `SimplicialComplex`.
+
 ## Roadmap
 
 This project is best thought of as a research platform with a few clear directions:
 
-- expand the example set around field generation, graph composition, and resonance scoring,
-- tighten the public API around the most stable core abstractions,
-- separate exploratory semantics from more reusable computational primitives,
-- and keep the crate flexible enough for experimental iteration.
+- build persistent sparse DEC operators and larger-scale solvers,
+- add complex-valued cochains and spectral/Hodge decomposition tools,
+- connect recursive fractal refinement to convergence and topology invariants,
+- keep the semantic, evolutionary, and experimental layers separate from the
+  deterministic computational core.
 
-The near-term goal is not to become a massive, fully general framework, but to make the core concepts more legible and useful.
+The near-term goal is not to become a massive, fully general framework, but to
+make topology, metric geometry, and differential structure dependable building
+blocks for fractal and generative experiments.
 
 ## Related workspace projects
 

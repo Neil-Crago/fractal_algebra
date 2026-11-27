@@ -92,15 +92,6 @@ impl std::fmt::Display for ResonanceLaw {
     }
 }
 
-/// A blanket implementation of `Resonance` for any type that has a `Default` and is `'static`.
-/// This provides a non-resonant baseline behavior for any type that hasn't defined its own.
-impl<T: Default + 'static> Resonance for T {
-    fn as_any(&self) -> &dyn Any { self }
-    fn resonance_score(&self) -> f64 { 0.0 }
-    fn resonance_similarity(&self, _other: &dyn Resonance) -> f64 { 0.0 }
-    fn resonance_law(&self) -> ResonanceLaw { ResonanceLaw::Null }
-}
-
 /// An implementation of `Resonance` for the abstract `FractalEdge` type.
 impl Resonance for FractalEdge {
     fn as_any(&self) -> &dyn Any { self }
